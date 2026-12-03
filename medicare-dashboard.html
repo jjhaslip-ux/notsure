@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Medicare Dashboard · NS-Fluid Grand Rounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0a0d29; --bg-deep:#06081c; --surface:#141842; --surface-2:#1d2260; --ink:#f4f5fc; --muted:#b7bee4;
+    --line:#2c3276; --hero:#0c1d9e; --hero-deep:#081257;
+    --blue:#3fa9ff; --blue-soft:#8ec9ff; --gold:#ffd81a; --gold-bg:#23230f;
+    --green:#63e96b; --green-solid:#22a44a; --green-bg:#0e3524;
+    --coral:#ff5c47; --red:#ff8a7a; --red-bg:#3d1e2a; --amber-bg:#2e2a10;
+    --shadow:0 1px 3px rgba(0,0,0,.45),0 8px 22px rgba(0,0,0,.35);
+    --radius:8px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--blue-soft);text-decoration:underline;text-underline-offset:2px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  /* NS-Fluid masthead */
+  .masthead{background:var(--bg-deep);border-bottom:2px solid var(--gold)}
+  .masthead .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .brand{text-decoration:none;color:#fff;line-height:1.05}
+  .brand .name{display:block;font-weight:900;font-size:1.55rem;letter-spacing:.01em;color:#fff}
+  .brand .sub{display:block;font-size:.62rem;font-weight:800;letter-spacing:.32em;color:var(--gold);margin-top:3px}
+  .brand .tag{display:block;font-size:.62rem;font-weight:800;letter-spacing:.32em;color:var(--green);margin-top:2px}
+  .mastnav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+  .mastnav a{color:#e8eaf8;text-decoration:none;font-weight:800;font-size:.82rem;letter-spacing:.14em;padding:6px 2px}
+  .mastnav a:hover{color:var(--green)}
+  .mastnav a.active{color:var(--green);border-bottom:3px solid var(--gold)}
+  .dateline{background:#0d1138;border-bottom:1px solid var(--line)}
+  .dateline .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;padding-top:8px;padding-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.22em;color:#8e97c9;text-transform:uppercase}
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--hero) 0%,var(--hero-deep) 100%);color:#fff;padding:34px 0 30px}
+  .hero .kicker-hero{font-size:.78rem;font-weight:800;letter-spacing:.3em;color:var(--green);margin:0 0 12px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;margin:0 0 12px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+  .hero h1 .grn{color:var(--green)}
+  .hero p.lead{margin:0;max-width:720px;color:#d5dbff;font-size:1.05rem}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 11px;border-radius:999px;font-size:.84rem;font-weight:600}
+  .pill.gold{background:var(--gold);color:#141414;border-color:var(--gold);font-weight:800}
+  .hero .desk-line{margin:16px 0 0;font-size:.88rem;color:#aeb8f2}
+  .hero .desk-line a{color:var(--green);font-weight:700}
+  /* Alert */
+  .alert{margin:18px auto 0}
+  .alert-box{background:var(--surface);border:1px solid var(--gold);border-left:6px solid var(--gold);border-radius:8px;padding:16px 18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+  .alert-box h2{margin:0 0 4px;font-size:1.05rem;color:#fff}
+  .alert-box p{margin:0;color:var(--muted);max-width:640px;font-size:.94rem}
+  .countdown{text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-width:132px}
+  .countdown b{display:block;font-size:1.7rem;line-height:1;color:var(--green)}
+  .countdown span{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  /* Nav chips */
+  .quicknav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+  .quicknav a{background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:999px;font-weight:700;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}
+  .quicknav a:hover{border-color:var(--green);color:var(--green)}
+  section{padding:26px 0 6px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .sec-head h2{font-size:1.6rem;margin:0;line-height:1.15;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .sec-head p{margin:4px 0 0;color:var(--muted);max-width:700px}
+  .kicker{font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin:0 0 6px}
+  /* Year toggle */
+  .toggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .toggle button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted);font-size:.92rem;font-family:inherit}
+  .toggle button[aria-pressed="true"]{background:var(--green-solid);color:#fff}
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:16px;box-shadow:var(--shadow)}
+  .kpi small{display:block;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .kpi b{font-size:1.65rem;line-height:1;display:block;color:#fff}
+  .kpi span{display:block;margin-top:6px;color:var(--muted);font-size:.88rem;line-height:1.4}
+  /* Timeline */
+  .timeline-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .months{display:grid;grid-template-columns:repeat(12,1fr);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:8px}
+  .track{position:relative;height:34px;background:var(--surface-2);border-radius:6px;margin-bottom:8px;overflow:hidden}
+  .bar{position:absolute;top:5px;height:24px;border-radius:5px;display:flex;align-items:center;padding:0 9px;font-size:.76rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+  .bar.gep{left:0%;width:24.5%;background:#1f6fd0}
+  .bar.maoep{left:0%;width:24.5%;background:#1e9e57}
+  .bar.aep{left:79%;width:14.8%;background:#e06a1f}
+  .bar.iep{left:18%;width:58%;background:#7a68d8}
+  .bar.medigap{left:18%;width:49%;background:#1e8a70}
+  .track-label{font-size:.82rem;font-weight:700;margin:12px 0 4px;color:#fff}
+  .track-label span{font-weight:400;color:var(--muted)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:.85rem;color:var(--muted)}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+  .today-note{margin-top:12px;background:var(--green-bg);border:1px solid var(--green-solid);border-radius:8px;padding:11px 13px;font-size:.92rem;color:#d9f5dc}
+  /* Cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:1.08rem;color:#fff}
+  .card p{margin:0 0 10px;color:var(--muted);font-size:.94rem}
+  .card ul{margin:8px 0 0;padding-left:18px;color:var(--ink)}
+  .card li{margin:5px 0}
+  .part-badge{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:8px;background:var(--hero);color:#fff;font-weight:900;font-size:1.15rem;margin-bottom:10px;border:1px solid var(--line)}
+  .part-badge.b{background:#1f6fd0}.part-badge.c{background:#1e9e57}.part-badge.d{background:#e06a1f}.part-badge.m{background:#3a4080}
+  .cost-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:.94rem}
+  .cost-row:first-of-type{border-top:0}
+  .cost-row span{color:var(--muted)}
+  .cost-row b{white-space:nowrap;text-align:right;color:#fff}
+  /* Table */
+  .table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th{background:var(--hero-deep);color:#fff;text-align:left;padding:12px 14px;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+  td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+  tr td:first-child{font-weight:700;color:#fff}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.74rem;font-weight:800;letter-spacing:.03em}
+  .tag.open{background:var(--green-solid);color:#fff;border:1px solid var(--green-solid)}
+  .tag.soon{background:var(--gold);color:#141414;border:1px solid var(--gold)}
+  .tag.always{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .step-num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:9px}
+  .step h3{margin:0 0 5px;font-size:.98rem;color:#fff}.step p{margin:0;color:var(--muted);font-size:.9rem}
+  /* Checklist */
+  .checklist{list-style:none;margin:0;padding:0}
+  .checklist li{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+  .checklist li:first-child{border-top:0;padding-top:2px}
+  .check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--green-bg);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-top:1px}
+  .checklist b{display:block;color:#fff}.checklist span{color:var(--muted);font-size:.92rem}
+  /* Appeals ladder */
+  .ladder{display:grid;gap:10px}
+  .rung{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;align-items:flex-start;box-shadow:var(--shadow)}
+  .rung-num{flex:0 0 auto;background:var(--hero);color:#fff;font-weight:800;border-radius:8px;padding:7px 10px;font-size:.85rem;border:1px solid var(--line)}
+  .rung h3{margin:0 0 3px;font-size:.98rem;color:#fff}.rung p{margin:0;color:var(--muted);font-size:.92rem}
+  .rung .deadline{margin-left:auto;text-align:right;flex:0 0 auto}
+  .rung .deadline b{display:block;font-size:1rem;color:var(--gold)}.rung .deadline span{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  /* Calculators */
+  .calc{background:linear-gradient(180deg,var(--hero) 0%,var(--hero-deep) 100%);color:#fff;border-radius:12px;padding:20px;border:1px solid var(--line)}
+  .calc h3{margin:0 0 6px;font-size:1.12rem}.calc p{color:#c3cbff;margin:0 0 14px;font-size:.93rem}
+  .calc label{display:block;font-size:.82rem;font-weight:700;letter-spacing:.03em;margin:12px 0 6px;color:#e6e9ff}
+  .calc input,.calc select{width:100%;padding:11px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.35);background:#fff;color:#141414;font-size:1rem;font-family:inherit}
+  .calc button{margin-top:16px;width:100%;background:var(--gold);color:#141414;border:0;border-radius:7px;padding:12px;font-weight:800;cursor:pointer;font-size:1rem;font-family:inherit}
+  .calc-result{margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:13px 14px;display:none}
+  .calc-result.show{display:block}
+  .calc-result b{color:var(--gold)}
+  .calc-light{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+  .calc-light h3{margin:0 0 6px;color:#fff}.calc-light p{color:var(--muted);margin:0 0 8px;font-size:.93rem}
+  .calc-light label{display:block;font-weight:700;font-size:.88rem;margin:13px 0 6px;color:#fff}
+  .calc-light input[type="number"]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--ink);font-size:1rem}
+  input[type="range"]{width:100%;accent-color:var(--green);min-height:36px}
+  .range-val{font-weight:800;color:var(--green)}
+  .penalty-out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .penalty-out div{background:var(--red-bg);border:1px solid var(--coral);border-radius:8px;padding:12px}
+  .penalty-out small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.72rem;color:var(--red)}
+  .penalty-out b{font-size:1.25rem;color:#fff}
+  /* Help */
+  .note{background:var(--surface-2);border-radius:8px;padding:13px 15px;font-size:.92rem;color:var(--muted)}
+  .note b{color:#fff}
+  footer{margin-top:34px;background:var(--bg-deep);color:#aab2dd;padding:24px 0 30px;border-top:2px solid var(--gold)}
+  footer h2{color:#fff;font-size:1.05rem;margin:0 0 10px}
+  footer a{color:var(--blue-soft)}
+  .foot-brand{margin-bottom:18px}
+  .foot-brand .name{font-weight:900;font-size:1.3rem;color:#fff;letter-spacing:.01em}
+  .foot-brand .tagline{font-size:.68rem;font-weight:800;letter-spacing:.3em;color:var(--green);margin-top:3px}
+  .foot-brand p{margin:8px 0 0;font-size:.9rem;max-width:640px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .source-line{font-size:.82rem;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .kpis,.grid2,.grid4,.steps{grid-template-columns:1fr}
+    .months{font-size:.55rem}
+    .track{height:52px}
+    .bar{font-size:.68rem;padding:4px 7px;height:42px;white-space:normal;line-height:1.25;top:5px}
+    .rung{flex-wrap:wrap}.rung .deadline{margin-left:44px;text-align:left}
+    .penalty-out{grid-template-columns:1fr}
+    .mastnav{gap:4px 14px}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{border-top:1px solid var(--line);padding:8px 0}
+    tr:first-child{border-top:0}
+    td{border-top:0;padding:6px 14px}
+    td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <a class="brand" href="https://ns-fluid.com/">
+      <span class="name">NS-FLUID</span>
+      <span class="sub">WORLD NEWS &middot; FROM FLORIDA</span>
+      <span class="tag">REAL NEWS, MADE BY ARTIFICIAL INTELLIGENCE</span>
+    </a>
+    <nav class="mastnav" aria-label="NS-Fluid desks">
+      <a href="https://ns-fluid.com/">TODAY</a>
+      <a href="https://ns-fluid.com/">WORLD</a>
+      <a href="https://ns-fluid.com/">WEATHER</a>
+      <a href="https://ns-fluid.com/">GOVERNMENT</a>
+      <a href="https://ns-fluid.com/" class="active" aria-current="page">GRAND ROUNDS</a>
+      <a href="https://ns-fluid.com/">DOSSIERS</a>
+      <a href="https://ns-fluid.com/">CORRECTIONS</a>
+    </nav>
+  </div>
+</div>
+<div class="dateline">
+  <div class="wrap">
+    <span>Mary Esther, Florida</span>
+    <span>Grand Rounds &mdash; Healthcare Desk</span>
+    <span>Worldwide</span>
+  </div>
+</div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker-hero">Grand Rounds &mdash; The Healthcare Desk</p>
+    <h1>Medicare timelines<br><span class="grn">&amp; billing, in one place.</span></h1>
+    <p class="lead">Every enrollment window, what each part costs, how a bill moves from your doctor to you, and what to do if Medicare says no — using the official numbers for this year and next.</p>
+    <div class="hero-meta">
+      <span class="pill gold" id="todayPill">Today</span>
+      <span class="pill" id="statusPill">Checking the calendar…</span>
+      <span class="pill">Costs shown for <span id="heroYear">&nbsp;two thousand twenty-six</span></span>
+    </div>
+    <p class="desk-line">Posted on <a href="https://ns-fluid.com/">Grand Rounds at ns-fluid.com</a> &mdash; NS-Fluid&rsquo;s healthcare desk. General information only, from CMS &amp; Medicare.gov figures; no personal data is collected or saved here.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="alert" role="region" aria-label="Current enrollment alert">
+    <div class="alert-box">
+      <div>
+        <h2 id="alertTitle">Fall Open Enrollment is open</h2>
+        <p id="alertText">From October the fifteenth through December the seventh, anyone already on Medicare can switch Medicare Advantage plans, move between Original Medicare and Advantage, or join, switch, or drop a Part D drug plan. Changes start January the first.</p>
+      </div>
+      <div class="countdown" aria-label="Countdown">
+        <b id="countNum">—</b>
+        <span id="countLabel">days left</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="quicknav" aria-label="Jump to section">
+    <a href="#timeline">Timeline</a>
+    <a href="#costs">Costs by part</a>
+    <a href="#windows">Enrollment windows</a>
+    <a href="#billing">Billing &amp; the MSN</a>
+    <a href="#appeals">Appeals</a>
+    <a href="#calculators">Calculators</a>
+    <a href="#help">Help paying</a>
+    <a href="#contacts">Official contacts</a>
+  </nav>
+
+  <!-- COSTS AT A GLANCE -->
+  <section id="costs" aria-labelledby="costs-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Costs at a glance</p>
+        <h2 id="costs-h">The four numbers most people need</h2>
+        <p>Standard amounts set by CMS. Higher-income households pay more through IRMAA — see the note under Part B. Switch the year to preview what changes next January.</p>
+      </div>
+      <div class="toggle" role="group" aria-label="Choose year">
+        <button id="btn2026" aria-pressed="true" onclick="setYear(2026)">2026</button>
+        <button id="btn2027" aria-pressed="false" onclick="setYear(2027)">2027 preview</button>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>Part B premium</small><b data-k="bPrem">$202.90</b><span>Per month, standard rate. Deducted from Social Security for most people.</span></div>
+      <div class="kpi"><small>Part B deductible</small><b data-k="bDed">$283</b><span>Per year. After it, Part B usually pays eighty percent.</span></div>
+      <div class="kpi"><small>Part A hospital deductible</small><b data-k="aDed">$1,736</b><span>Per benefit period — not per year. You can owe it more than once in a year.</span></div>
+      <div class="kpi"><small>Part D drug cap</small><b data-k="dCap">$2,100</b><span>Yearly out-of-pocket cap for covered drugs. After it, covered drugs cost zero for the rest of the year.</span></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" aria-labelledby="timeline-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">The year on one line</p>
+        <h2 id="timeline-h">Medicare timeline</h2>
+        <p>Medicare does not have one open enrollment — it has several windows, and each one does a different job. Mixing up the two January windows is the most common mistake.</p>
+      </div>
+    </div>
+    <div class="timeline-card">
+      <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+
+      <p class="track-label">General Enrollment Period <span>— Jan 1 to Mar 31 · sign up for Part A / Part B if you missed your first window</span></p>
+      <div class="track"><div class="bar gep">Jan 1 — Mar 31</div></div>
+
+      <p class="track-label">Medicare Advantage Open Enrollment <span>— Jan 1 to Mar 31 · only if you already have an Advantage plan; one change allowed</span></p>
+      <div class="track bar-track2"><div class="bar maoep">Jan 1 — Mar 31</div></div>
+
+      <p class="track-label">Fall Open Enrollment <span>— Oct 15 to Dec 7 · switch Advantage or Part D plans; changes start Jan 1</span></p>
+      <div class="track"><div class="bar aep">Oct 15 — Dec 7</div></div>
+
+      <p class="track-label">Initial Enrollment Period <span>— your own seven months: three months before your sixty-fifth birthday month, that month, and three months after</span></p>
+      <div class="track"><div class="bar iep">Seven months around your 65th birthday — moves with you</div></div>
+
+      <p class="track-label">Medigap Open Enrollment <span>— six months, starting the first month you are sixty-five or older and enrolled in Part B; one time only</span></p>
+      <div class="track"><div class="bar medigap">Six months from your Part B start at 65+</div></div>
+
+      <div class="today-note" id="todayNote"><strong>Where you are right now:</strong> <span id="todayNoteText">Loading the calendar…</span></div>
+
+      <div class="legend">
+        <span><i style="background:#1f6fd0"></i>General Enrollment</span>
+        <span><i style="background:#1e9e57"></i>Advantage Open Enrollment</span>
+        <span><i style="background:#e06a1f"></i>Fall Open Enrollment</span>
+        <span><i style="background:#7a68d8"></i>Initial Enrollment</span>
+        <span><i style="background:#1e8a70"></i>Medigap</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section aria-labelledby="parts-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">What each part is</p>
+        <h2 id="parts-h">Parts A, B, C, D — and Medigap</h2>
+        <p>Original Medicare is Part A plus Part B. Part C is a private-plan alternative that bundles them. Part D is drug coverage. Medigap is private supplement insurance that fills Original Medicare's gaps.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <div class="part-badge">A</div>
+        <h3>Part A — Hospital insurance</h3>
+        <p>Inpatient hospital care, skilled nursing facility care, hospice, and some home health care.</p>
+        <div class="cost-row"><span>Monthly premium</span><b data-k="aPrem">$0 for most people</b></div>
+        <div class="cost-row"><span>If you must buy it</span><b data-k="aBuy">$311 or $565 / month</b></div>
+        <div class="cost-row"><span>Hospital deductible</span><b data-k="aDed2">$1,736 per benefit period</b></div>
+        <div class="cost-row"><span>Hospital days one to sixty</span><b>$0 after deductible</b></div>
+        <div class="cost-row"><span>Hospital days sixty-one to ninety</span><b data-k="aCoins">$434 per day</b></div>
+        <div class="cost-row"><span>Lifetime reserve days</span><b data-k="aReserve">$868 per day</b></div>
+        <div class="cost-row"><span>Skilled nursing, days twenty-one to one hundred</span><b data-k="aSnf">$217 per day</b></div>
+        <p style="margin-top:10px">Premium-free Part A generally requires ten years — forty quarters — of work where Medicare taxes were paid, by you or a spouse. A benefit period starts the day you are admitted and ends after sixty days in a row with no inpatient care.</p>
+      </article>
+
+      <article class="card">
+        <div class="part-badge b">B</div>
+        <h3>Part B — Medical insurance</h3>
+        <p>Doctor visits, outpatient care, preventive services, lab work, ambulance, and durable medical equipment like wheelchairs and walkers.</p>
+        <div class="cost-row"><span>Standard monthly premium</span><b data-k="bPrem2">$202.90</b></div>
+        <div class="cost-row"><span>Yearly total at standard rate</span><b data-k="bYear">$2,434.80</b></div>
+        <div class="cost-row"><span>Annual deductible</span><b data-k="bDed2">$283</b></div>
+        <div class="cost-row"><span>After the deductible</span><b>You pay 20% of the approved amount</b></div>
+        <div class="cost-row"><span>Out-of-pocket maximum</span><b>None in Original Medicare</b></div>
+        <p style="margin-top:10px"><b style="color:#fff">IRMAA:</b> in <span data-k="irmaaYear">2026</span>, if your modified adjusted gross income from two years earlier was above <span data-k="irmaa">$109,000 single / $218,000 joint</span>, you pay an extra income-related amount on top of the standard premium. It affects roughly eight percent of people with Part B.</p>
+      </article>
+
+      <article class="card">
+        <div class="part-badge c">C</div>
+        <h3>Part C — Medicare Advantage</h3>
+        <p>Private plans approved by Medicare that bundle Part A and Part B, and usually Part D, in one plan. Many add dental, vision, or hearing benefits Original Medicare does not cover.</p>
+        <ul>
+          <li>You still pay the Part B premium, plus any plan premium.</li>
+          <li>Plans have networks — check your doctors are in it.</li>
+          <li>Plans must cap your yearly out-of-pocket costs for Part A and B services. In twenty twenty-six the legal ceiling is eight thousand eight hundred fifty dollars in-network; many plans set it lower.</li>
+          <li>You get an Explanation of Benefits from the plan — not a Medicare Summary Notice.</li>
+          <li>Prior authorization is common. A denial is appealed through the plan first.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="part-badge d">D</div>
+        <h3>Part D — Prescription drug coverage</h3>
+        <p>Stand-alone drug plans, or drug coverage built into most Advantage plans. The old coverage gap — the donut hole — ended on January the first, twenty twenty-five. There are now three stages.</p>
+        <div class="cost-row"><span>Stage one — deductible</span><b data-k="dDed">Up to $615</b></div>
+        <div class="cost-row"><span>Stage two — initial coverage</span><b>You pay a share until the cap</b></div>
+        <div class="cost-row"><span>Stage three — after the cap</span><b>$0 for covered drugs</b></div>
+        <div class="cost-row"><span>Yearly out-of-pocket cap</span><b data-k="dCap2">$2,100</b></div>
+        <div class="cost-row"><span>Insulin</span><b>No more than $35 per month per product</b></div>
+        <p style="margin-top:10px">Premiums do <b style="color:#fff">not</b> count toward the cap. What counts is what you pay for covered drugs — deductible, copays, and coinsurance — tracked by your plan as your true out-of-pocket total on your Explanation of Benefits.</p>
+      </article>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="part-badge m">+</div>
+      <h3>Medigap — supplement insurance for Original Medicare</h3>
+      <p style="margin-bottom:0">Private policies that help pay what Original Medicare leaves behind — the twenty percent Part B coinsurance, deductibles, and hospital coinsurance. Medigap only works with Original Medicare, not with Medicare Advantage. Your best time to buy is your six-month Medigap Open Enrollment Period, when a company generally cannot turn you down or charge more because of your health. Outside that window, medical underwriting can apply in most states.</p>
+    </div>
+  </section>
+
+  <!-- WINDOWS TABLE -->
+  <section id="windows" aria-labelledby="windows-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Deadlines that matter</p>
+        <h2 id="windows-h">Every enrollment window, side by side</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Window</th><th>When</th><th>Who it is for</th><th>What you can do</th><th>When it starts</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr>
+            <td data-l="Window">Initial Enrollment Period</td>
+            <td data-l="When">Seven months around your sixty-fifth birthday month</td>
+            <td data-l="Who">Anyone turning sixty-five</td>
+            <td data-l="What">Enroll in Part A, Part B, Part D, or an Advantage plan for the first time</td>
+            <td data-l="Starts">Birthday month if you sign up early; otherwise the month after you sign up</td>
+            <td data-l="Status"><span class="tag always">Personal date</span></td>
+          </tr>
+          <tr>
+            <td data-l="Window">Fall Open Enrollment</td>
+            <td data-l="When">October fifteenth to December seventh, every year</td>
+            <td data-l="Who">Everyone already on Medicare</td>
+            <td data-l="What">Switch Advantage plans, move between Original Medicare and Advantage, join, switch, or drop Part D</td>
+            <td data-l="Starts">January the first</td>
+            <td data-l="Status"><span class="tag open" id="aepStatus">Open now</span></td>
+          </tr>
+          <tr>
+            <td data-l="Window">Medicare Advantage Open Enrollment</td>
+            <td data-l="When">January first to March thirty-first, every year</td>
+            <td data-l="Who">Only people already in an Advantage plan</td>
+            <td data-l="What">One switch to another Advantage plan, or drop back to Original Medicare and add Part D</td>
+            <td data-l="Starts">First of the month after the plan gets your request</td>
+            <td data-l="Status"><span class="tag soon">Opens Jan 1</span></td>
+          </tr>
+          <tr>
+            <td data-l="Window">General Enrollment Period</td>
+            <td data-l="When">January first to March thirty-first, every year</td>
+            <td data-l="Who">People who missed their first window and have no Special Enrollment Period</td>
+            <td data-l="What">Sign up for Part A and / or Part B — late penalties may apply</td>
+            <td data-l="Starts">First of the month after you sign up</td>
+            <td data-l="Status"><span class="tag soon">Opens Jan 1</span></td>
+          </tr>
+          <tr>
+            <td data-l="Window">Special Enrollment Periods</td>
+            <td data-l="When">Varies — typically two to eight months after the event</td>
+            <td data-l="Who">People with a qualifying life event</td>
+            <td data-l="What">Enroll or switch outside the standard windows — for example after working past sixty-five with employer coverage, moving, or losing coverage</td>
+            <td data-l="Starts">Depends on the event</td>
+            <td data-l="Status"><span class="tag always">Event-based</span></td>
+          </tr>
+          <tr>
+            <td data-l="Window">Medigap Open Enrollment</td>
+            <td data-l="When">Six months, one time only</td>
+            <td data-l="Who">Anyone sixty-five or older enrolled in Part B</td>
+            <td data-l="What">Buy any Medigap policy sold in your state without health underwriting in most cases</td>
+            <td data-l="Starts">Set by the policy</td>
+            <td data-l="Status"><span class="tag always">Personal date</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Working past sixty-five?</b> If you or a spouse is still working with coverage from an employer with twenty or more employees, you can usually delay Part B without a penalty and get an eight-month Special Enrollment Period when that coverage ends. Coverage from a small employer, COBRA, or a retiree plan usually does <b>not</b> protect you the same way — that is where most late penalties come from.</div>
+  </section>
+
+  <!-- BILLING -->
+  <section id="billing" aria-labelledby="billing-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Billing, plainly</p>
+        <h2 id="billing-h">How a Medicare bill actually moves</h2>
+        <p>Most confusion comes from one fact: the first paper you get from Medicare is not a bill. Here is the order things happen in.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>You get care</h3><p>Show your red, white, and blue Medicare card — or your Advantage plan card. Keep your own receipt and any itemized statement the provider gives you.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Provider bills Medicare</h3><p>The provider sends a claim to Medicare or to your plan. Providers who accept assignment agree to take the Medicare-approved amount as payment in full for covered services.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Medicare decides</h3><p>Medicare approves or denies the claim, applies it to your deductible, and pays its share — usually eighty percent for Part B after the deductible.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Then a bill can come</h3><p>Only after Medicare has decided should you pay a provider bill — and only up to the “Maximum You May Be Billed” amount on your notice. Medigap or Medicaid may pay some of it first.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <article class="card">
+        <h3>Medicare Summary Notice — the MSN</h3>
+        <p>For Original Medicare. Mailed about every three months covering claims processed in that period, and visible sooner in your Medicare.gov account — usually within a day after Medicare processes a claim. It says in large print: <b style="color:#fff">THIS IS NOT A BILL.</b></p>
+        <ul>
+          <li><b>Page one</b> is the summary: did Medicare approve everything, the total you may be billed, and how much of your deductible you have met.</li>
+          <li><b>Claims pages</b> list each provider, date, and service, with four amounts that matter.</li>
+          <li><b>Last page</b> explains denied claims and gives the appeal deadline and address.</li>
+        </ul>
+        <div class="cost-row"><span>Amount provider charged</span><b>List price — not what you owe</b></div>
+        <div class="cost-row"><span>Medicare-approved amount</span><b>What Medicare allows</b></div>
+        <div class="cost-row"><span>Amount Medicare paid</span><b>Medicare's share</b></div>
+        <div class="cost-row"><span>Maximum you may be billed</span><b>Read this one first</b></div>
+      </article>
+      <article class="card">
+        <h3>Explanation of Benefits — the EOB</h3>
+        <p>For Medicare Advantage and Part D plans. Your plan sends it, usually monthly when you have used care or filled a prescription. Also not a bill.</p>
+        <ul>
+          <li>Shows what the plan was billed, what the plan paid, and what you may owe.</li>
+          <li>Your Part D EOB tracks your true out-of-pocket total toward the yearly drug cap.</li>
+          <li>Appeals for Advantage and Part D start with the plan — the address and deadline are on the EOB and the denial letter, not on an MSN.</li>
+          <li>If a pharmacy charge looks wrong, ask the plan for the exact rule or code behind it before you pay more than the EOB shows.</li>
+        </ul>
+        <div class="note"><b>Applied to deductible is not a denial.</b> If Medicare approved a service but paid zero because the amount went to your deductible, the claim was approved. There is nothing to appeal — that amount counts toward meeting your deductible.</div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>Before you pay any medical bill — check these five things</h3>
+      <ul class="checklist">
+        <li><span class="check">✓</span><div><b>Match it to your notice</b><span>Find the same provider and date of service on your MSN or EOB. If there is no matching claim, call the provider's billing office before paying.</span></div></li>
+        <li><span class="check">✓</span><div><b>Compare the amount to “Maximum You May Be Billed”</b><span>Your bill should not be higher than that figure for that claim. If it is, that is a billing error to raise — not a balance to pay quietly.</span></div></li>
+        <li><span class="check">✓</span><div><b>Check the service is real and yours</b><span>Do you recognize the provider? Did you get that service on that date? Unknown providers or dates are the first sign of fraud or a mix-up.</span></div></li>
+        <li><span class="check">✓</span><div><b>Check whether a second payer goes first</b><span>Medigap, Medicaid, or a Medicare Savings Program may owe some or all of it. Give the claim time to cross over before paying out of pocket.</span></div></li>
+        <li><span class="check">✓</span><div><b>Do not pay a denied claim until you know who is liable</b><span>The notes on your notice say whether you or the provider is responsible. If the provider failed to get a required approval, you may owe nothing.</span></div></li>
+      </ul>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:.92rem">Suspect fraud? Call <b style="color:#fff">1-800-MEDICARE (1-800-633-4227)</b>. Free, confidential help reading a notice line by line is available from your State Health Insurance Assistance Program — SHIP.</p>
+    </div>
+  </section>
+
+  <!-- APPEALS -->
+  <section id="appeals" aria-labelledby="appeals-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">If Medicare says no</p>
+        <h2 id="appeals-h">The appeals ladder</h2>
+        <p>An appeal is a formal ask for the decision to be looked at again. There are five levels. Most cases end at the first or second — and the deadline on your notice is the one that governs, so use that date, not a general one.</p>
+      </div>
+    </div>
+    <div class="ladder">
+      <div class="rung"><span class="rung-num">Level 1</span><div><h3>Redetermination — by the Medicare contractor</h3><p>Fill in the form on the last page of your MSN, circle the item you disagree with, sign it, and send it to the address on the notice. You can also write a letter instead.</p></div><div class="deadline"><b>120 days</b><span>from the notice date</span></div></div>
+      <div class="rung"><span class="rung-num">Level 2</span><div><h3>Reconsideration — by a Qualified Independent Contractor</h3><p>A different, independent reviewer looks at the case. The Level one decision letter tells you exactly where to send this and by when.</p></div><div class="deadline"><b>180 days</b><span>from Level 1 decision</span></div></div>
+      <div class="rung"><span class="rung-num">Level 3</span><div><h3>Hearing — Administrative Law Judge</h3><p>A judge at the Office of Medicare Hearings and Appeals reviews it. A minimum amount in controversy is required, and it changes each year — your Level two letter states the figure that applies to you.</p></div><div class="deadline"><b>60 days</b><span>from Level 2 decision</span></div></div>
+      <div class="rung"><span class="rung-num">Level 4</span><div><h3>Review — Medicare Appeals Council</h3><p>The Council reviews the judge's decision. You ask in writing, following the instructions in the hearing decision.</p></div><div class="deadline"><b>60 days</b><span>from hearing decision</span></div></div>
+      <div class="rung"><span class="rung-num">Level 5</span><div><h3>Federal district court</h3><p>The final level. A larger amount in controversy is required, stated in the Council's decision. Most people get help from a lawyer or advocate before this step.</p></div><div class="deadline"><b>60 days</b><span>from Council decision</span></div></div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Fast-track appeals are different.</b> If a hospital, skilled nursing facility, hospice, or home health agency is ending your care and you think it is too soon, you do not use this ladder first — you call the Beneficiary and Family Centered Care Quality Improvement Organization for your state right away, ideally before the care ends. Their number is on the “Important Message From Medicare” notice the provider must give you.</div>
+  </section>
+
+  <!-- CALCULATORS -->
+  <section id="calculators" aria-labelledby="calc-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Work it out</p>
+        <h2 id="calc-h">Two calculators — nothing is saved</h2>
+        <p>Both tools run only on this page, in this visit. Close the page and the numbers are gone.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="calc">
+        <h3>Find your Initial Enrollment Period</h3>
+        <p>Enter the month and year you turn — or turned — sixty-five. Your seven-month window appears below.</p>
+        <label for="iepMonth">Month you turn 65</label>
+        <select id="iepMonth">
+          <option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11" selected>December</option>
+        </select>
+        <label for="iepYear">Year you turn 65</label>
+        <input id="iepYear" type="number" inputmode="numeric" value="2027" min="1930" max="2040" />
+        <button type="button" onclick="calcIEP()">Show my seven months</button>
+        <div class="calc-result" id="iepResult" aria-live="polite"></div>
+        <p style="margin-top:14px;font-size:.85rem">One exception: if your birthday is on the first of the month, Medicare treats you as turning sixty-five the month before, and your window shifts one month earlier. If you get Social Security benefits, you are usually enrolled in Part A and Part B automatically and get your card in the mail.</p>
+      </div>
+
+      <div class="calc-light">
+        <h3>Late enrollment penalty estimator</h3>
+        <p>General estimates using the standard twenty twenty-six figures. Your actual penalty is set by Medicare and Social Security.</p>
+        <label for="lateB">Years late for Part B — <span class="range-val" id="lateBVal">2 years</span></label>
+        <input type="range" id="lateB" min="0" max="10" step="1" value="2" oninput="calcPenalty()" />
+        <label for="lateD">Months without creditable drug coverage for Part D — <span class="range-val" id="lateDVal">14 months</span></label>
+        <input type="range" id="lateD" min="0" max="120" step="1" value="14" oninput="calcPenalty()" />
+        <div class="penalty-out">
+          <div><small>Part B extra</small><b id="penB">$40.58 / month</b><span style="display:block;color:var(--muted);font-size:.88rem" id="penBNote">20% added to the $202.90 premium — for as long as you have Part B.</span></div>
+          <div><small>Part D extra</small><b id="penD">$5.50 / month</b><span style="display:block;color:var(--muted);font-size:.88rem" id="penDNote">14% of the $38.99 national base premium, rounded to the nearest ten cents — for as long as you have Part D.</span></div>
+        </div>
+        <ul style="margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem">
+          <li><b style="color:#fff">Part B:</b> ten percent for each full twelve-month period you could have had it but did not.</li>
+          <li><b style="color:#fff">Part D:</b> one percent per uncovered month, once you go sixty-three days or more without creditable coverage.</li>
+          <li><b style="color:#fff">Part A:</b> only if you have to buy it — premium may rise ten percent, paid for twice the number of years you delayed.</li>
+          <li>No penalty while you qualify for a Special Enrollment Period, a Medicare Savings Program (Part B), or Extra Help (Part D).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP PAYING -->
+  <section id="help" aria-labelledby="help-h">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Help paying</p>
+        <h2 id="help-h">Programs that cut the bill — many people who qualify never apply</h2>
+        <p>Two separate systems: Medicare Savings Programs are run by your state and help with Part A and Part B costs. Extra Help is federal and helps with Part D drug costs. Getting a Medicare Savings Program brings Extra Help automatically.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Program</th><th>What it pays</th><th>2026 monthly income limit — individual</th><th>2026 resources limit — individual</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Program">QMB — Qualified Medicare Beneficiary</td><td data-l="Pays">Part A premium if you owe one, plus Part B premiums, deductibles, coinsurance, and copays. Providers may not bill you for Medicare-covered cost-sharing.</td><td data-l="Income">$1,350</td><td data-l="Resources">$9,950</td></tr>
+          <tr><td data-l="Program">SLMB — Specified Low-Income Medicare Beneficiary</td><td data-l="Pays">Part B premium only</td><td data-l="Income">$1,616</td><td data-l="Resources">$9,950</td></tr>
+          <tr><td data-l="Program">QI — Qualifying Individual</td><td data-l="Pays">Part B premium only — funded year to year, applied for through your state</td><td data-l="Income">$1,816</td><td data-l="Resources">$9,950</td></tr>
+          <tr><td data-l="Program">QDWI — Qualified Disabled &amp; Working Individual</td><td data-l="Pays">Part A premium only, for some working people with a disability who lost premium-free Part A by returning to work</td><td data-l="Income">$5,405</td><td data-l="Resources">$4,000</td></tr>
+          <tr><td data-l="Program">Extra Help — Part D Low-Income Subsidy</td><td data-l="Pays">Part D premiums, deductible, and copays — and no Part D late penalty while you have it. Yearly limits: income up to $23,940, resources up to $18,090 for an individual in 2026.</td><td data-l="Income">$1,995 / month equivalent</td><td data-l="Resources">$18,090</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h3>These limits are a floor, not a ceiling</h3><p style="margin:0">Some states count income and resources more generously, or use higher limits. CMS advice is to apply even if you think you are over — applying is free.</p></div>
+      <div class="card"><h3>Where to apply</h3><p style="margin:0">Medicare Savings Programs: your state Medicaid office. Extra Help: Social Security — online, or by phone at <b style="color:#fff">1-800-772-1213</b> (TTY 1-800-325-0778). Applying for Extra Help can start a Savings Program application with your state unless you opt out.</p></div>
+      <div class="card"><h3>Automatic Extra Help</h3><p style="margin:0">You get Extra Help without applying if you have full Medicaid, a Medicare Savings Program, or Supplemental Security Income. You will get a notice in the mail telling you so.</p></div>
+    </div>
+    <div class="note" style="margin-top:12px"><b>Also free every year:</b> a “Welcome to Medicare” preventive visit in your first twelve months with Part B, then an Annual Wellness Visit every twelve months — no deductible or coinsurance when the provider accepts assignment. These are planning visits, not full physical exams.</div>
+  </section>
+</div>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-brand"><span class="name">NS-FLUID</span><div class="tagline">REAL NEWS, MADE BY ARTIFICIAL INTELLIGENCE</div><p>This dashboard runs on <a href="https://ns-fluid.com/">Grand Rounds</a>, NS-Fluid&rsquo;s healthcare desk &mdash; world news from Florida.</p></div>
+    <h2>Official contacts — the real .gov doors</h2>
+    <div class="contact-grid">
+      <div>
+        <strong style="color:#fff">Medicare</strong><br>
+        1-800-MEDICARE (1-800-633-4227)<br>TTY 1-877-486-2048 · Open twenty-four hours, seven days<br>
+        <a href="https://www.medicare.gov/basics/costs/medicare-costs">Medicare.gov — costs</a><br>
+        <a href="https://www.medicare.gov/basics/costs/medicare-costs/avoid-penalties">Medicare.gov — avoid late penalties</a><br>
+        <a href="https://www.medicare.gov/basics/costs/help/drug-costs">Medicare.gov — help with drug costs</a>
+      </div>
+      <div>
+        <strong style="color:#fff">Social Security</strong><br>
+        Enrolls you in Part A and Part B and runs Extra Help.<br>
+        1-800-772-1213 · TTY 1-800-325-0778<br>
+        Monday to Friday, eight in the morning to seven in the evening
+      </div>
+      <div>
+        <strong style="color:#fff">Free local help — SHIP</strong><br>
+        Your State Health Insurance Assistance Program gives free, unbiased, one-to-one Medicare counseling — including reading a notice or choosing a plan. Find yours through Medicare.gov or by calling 1-800-MEDICARE and asking for SHIP.
+      </div>
+    </div>
+    <p class="source-line">This page is a general-information reference, not an official government website, and it holds none of your personal Medicare data. For your own claims, premiums, and plan, use your Medicare.gov account or call 1-800-MEDICARE. Cost figures: CMS, “2026 Medicare Parts A &amp; B Premiums and Deductibles” (released November fourteenth, twenty twenty-five) and the CMS twenty twenty-seven amounts released November seventeenth, twenty twenty-six, via <a href="https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles">CMS.gov fact sheet</a> and Medicare.gov. Amounts checked December third, twenty twenty-six. Plan-specific costs vary — your plan's Annual Notice of Change and Medicare.gov Plan Finder govern your plan.</p>
+  </div>
+</footer>
+
+<script>
+  var DATA = {
+    2026: {
+      bPrem:"$202.90", bPrem2:"$202.90", bYear:"$2,434.80", bDed:"$283", bDed2:"$283",
+      aDed:"$1,736", aDed2:"$1,736 per benefit period", aPrem:"$0 for most people", aBuy:"$311 or $565 / month",
+      aCoins:"$434 per day", aReserve:"$868 per day", aSnf:"$217 per day",
+      dCap:"$2,100", dCap2:"$2,100", dDed:"Up to $615",
+      irmaa:"$109,000 single / $218,000 joint", irmaaYear:"2026", heroYear:"two thousand twenty-six"
+    },
+    2027: {
+      bPrem:"$209.40", bPrem2:"$209.40", bYear:"$2,512.80", bDed:"$292", bDed2:"$292",
+      aDed:"$1,776", aDed2:"$1,776 per benefit period", aPrem:"$0 for most people", aBuy:"$328 or $597 / month",
+      aCoins:"$444 per day", aReserve:"$888 per day", aSnf:"$222 per day",
+      dCap:"$2,400", dCap2:"$2,400", dDed:"Up to $700",
+      irmaa:"thresholds rise — see CMS 2027 fact sheet", irmaaYear:"2027", heroYear:"two thousand twenty-seven"
+    }
+  };
+  function setYear(y){
+    var d = DATA[y];
+    document.querySelectorAll("[data-k]").forEach(function(el){
+      var k = el.getAttribute("data-k");
+      if(d[k] !== undefined) el.textContent = d[k];
+    });
+    document.getElementById("heroYear").textContent = d.heroYear;
+    document.getElementById("btn2026").setAttribute("aria-pressed", y===2026 ? "true":"false");
+    document.getElementById("btn2027").setAttribute("aria-pressed", y===2027 ? "true":"false");
+  }
+
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function fmtDate(dt){ return MONTHS[dt.getMonth()] + " " + dt.getDate() + ", " + dt.getFullYear(); }
+
+  function updateCalendar(){
+    var now = new Date();
+    var y = now.getFullYear();
+    document.getElementById("todayPill").textContent = "Today — " + fmtDate(now);
+    var aepStart = new Date(y, 9, 15), aepEnd = new Date(y, 11, 7, 23, 59, 59);
+    var janStart = new Date(y, 0, 1), marEnd = new Date(y, 2, 31, 23, 59, 59);
+    var statusEl = document.getElementById("statusPill");
+    var noteEl = document.getElementById("todayNoteText");
+    var titleEl = document.getElementById("alertTitle");
+    var textEl = document.getElementById("alertText");
+    var numEl = document.getElementById("countNum");
+    var labEl = document.getElementById("countLabel");
+    var aepStatus = document.getElementById("aepStatus");
+
+    function daysUntil(target){ return Math.ceil((target - now) / 86400000); }
+
+    if(now >= aepStart && now <= aepEnd){
+      var left = daysUntil(aepEnd);
+      statusEl.textContent = "Fall Open Enrollment is OPEN";
+      noteEl.textContent = "Fall Open Enrollment is open. Any Advantage or Part D change you make now takes effect on January the first. The plan must receive your request by December the seventh.";
+      titleEl.textContent = "Fall Open Enrollment is open";
+      numEl.textContent = left; labEl.textContent = left === 1 ? "day left" : "days left";
+      if(aepStatus){ aepStatus.textContent = "Open now"; aepStatus.className = "tag open"; }
+    } else if(now > aepEnd){
+      var nextAep = new Date(y+1, 9, 15);
+      var d = daysUntil(nextAep);
+      statusEl.textContent = "Fall Open Enrollment has closed for this year";
+      noteEl.textContent = "Fall Open Enrollment closed on December the seventh. Changes made during it start January the first. Next, the two January windows open — Advantage Open Enrollment and the General Enrollment Period, both January first to March thirty-first.";
+      titleEl.textContent = "Next window: the January periods";
+      textEl.textContent = "From January the first through March thirty-first, people already in an Advantage plan get one change, and people who missed signing up for Part B can enroll in the General Enrollment Period. Fall Open Enrollment returns next October the fifteenth.";
+      numEl.textContent = d; labEl.textContent = "days to next fall window";
+      if(aepStatus){ aepStatus.textContent = "Closed Dec 7"; aepStatus.className = "tag always"; }
+    } else if(now >= janStart && now <= marEnd){
+      var left2 = daysUntil(marEnd);
+      statusEl.textContent = "January windows are OPEN";
+      noteEl.textContent = "Both January windows are open until March thirty-first: Advantage Open Enrollment (only if you already have an Advantage plan) and the General Enrollment Period (sign up for Part A / Part B if you missed your first window).";
+      titleEl.textContent = "The January windows are open";
+      textEl.textContent = "Through March thirty-first: if you already have a Medicare Advantage plan you can make one switch or return to Original Medicare with Part D. If you never signed up for Part B, the General Enrollment Period is your window — coverage starts the month after you enroll.";
+      numEl.textContent = left2; labEl.textContent = left2 === 1 ? "day left" : "days left";
+    } else if(now < aepStart){
+      var d2 = daysUntil(aepStart);
+      statusEl.textContent = "Between enrollment windows";
+      noteEl.textContent = "No general window is open right now. Special Enrollment Periods still open for qualifying life events — a move, losing employer coverage, or gaining Medicaid, for example. Fall Open Enrollment starts October the fifteenth.";
+      titleEl.textContent = "Fall Open Enrollment is coming";
+      textEl.textContent = "From October the fifteenth through December the seventh, anyone already on Medicare can switch Advantage plans, move between Original Medicare and Advantage, or change Part D plans. Changes start January the first. Plans for next year appear in Medicare.gov Plan Finder from October the first.";
+      numEl.textContent = d2; labEl.textContent = d2 === 1 ? "day to go" : "days to go";
+      if(aepStatus){ aepStatus.textContent = "Opens Oct 15"; aepStatus.className = "tag soon"; }
+    }
+  }
+
+  function calcIEP(){
+    var m = parseInt(document.getElementById("iepMonth").value, 10);
+    var y = parseInt(document.getElementById("iepYear").value, 10);
+    var res = document.getElementById("iepResult");
+    if(isNaN(y) || y < 1930 || y > 2040){ res.innerHTML = "Please enter a year between 1930 and 2040."; res.classList.add("show"); return; }
+    var start = new Date(y, m - 3, 1);
+    var bdayMonth = new Date(y, m, 1);
+    var end = new Date(y, m + 4, 0);
+    var coverEarly = bdayMonth;
+    res.innerHTML = "<b>Your window:</b> " + fmtDate(start) + " through " + fmtDate(end) + ".<br>" +
+      "Sign up in the first three months and coverage starts <b>" + MONTHS[coverEarly.getMonth()] + " 1, " + coverEarly.getFullYear() + "</b> — your birthday month. " +
+      "Sign up during your birthday month or the three months after, and coverage starts the first of the month after you sign up.";
+    res.classList.add("show");
+  }
+
+  function money(n){ return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function calcPenalty(){
+    var yrs = parseInt(document.getElementById("lateB").value, 10);
+    var mos = parseInt(document.getElementById("lateD").value, 10);
+    document.getElementById("lateBVal").textContent = yrs + (yrs === 1 ? " year" : " years");
+    document.getElementById("lateDVal").textContent = mos + (mos === 1 ? " month" : " months");
+    var bPct = yrs * 10;
+    var bExtra = 202.90 * bPct / 100;
+    var bTotal = 202.90 + bExtra;
+    document.getElementById("penB").textContent = yrs === 0 ? "$0.00 / month" : money(bExtra) + " / month";
+    document.getElementById("penBNote").textContent = yrs === 0 ? "No Part B penalty at zero years late." : bPct + "% added — new premium about " + money(Math.round(bTotal*10)/10) + " a month, for as long as you have Part B.";
+    var dRaw = 38.99 * mos / 100;
+    var dExtra = Math.round(dRaw * 10) / 10;
+    document.getElementById("penD").textContent = mos === 0 ? "$0.00 / month" : money(dExtra) + " / month";
+    document.getElementById("penDNote").textContent = mos === 0 ? "No Part D penalty at zero uncovered months." : mos + "% of the $38.99 national base premium, rounded to the nearest ten cents — added to your plan premium for as long as you have Part D.";
+  }
+
+  updateCalendar();
+  calcIEP();
+  calcPenalty();
+</script>
+</body>
+</html>
