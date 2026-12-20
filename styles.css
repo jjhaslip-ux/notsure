@@ -25,6 +25,31 @@
   --unverified:#ff4d3d;
   --max:1180px;
   --radius:12px;
+  --sh-wx-fl:#2e6bff;
+  --sh-wx-gaal:#5e8bff;
+  --sh-hurricane:#1b4fd8;
+  --sh-home:#00c98a;
+  --sh-gov-fl:#00d977;
+  --sh-gov-ga:#2fea6b;
+  --sh-gov-al:#57e88f;
+  --sh-radio:#7fe8b0;
+  --sh-desk-statehouse:#00c96b;
+  --sh-desk-emerald:#0fe07a;
+  --sh-desk-space:#2e7bff;
+  --sh-desk-georgia:#00bfa0;
+  --sh-desk-alabama:#3fe0c0;
+  --sh-desk-unknown:#0b3d91;
+  --sh-desk-grand:#1493d8;
+  --sh-wire:#1fa8ff;
+  --sh-desks:#2470e0;
+  --sh-files:#4fe3a5;
+  --gold:#f7e600;
+  --gold-2:#fff94d;
+  --sh-desk-americas:#00c96b;
+  --sh-desk-europe:#00bfa0;
+  --sh-desk-asiapacific:#3fe0c0;
+  --sh-desk-middleeast:#0e5ac9;
+  --sh-desk-africa:#0fe07a;
 }
 
 *{box-sizing:border-box}
@@ -46,7 +71,8 @@ body{
   background-repeat:repeat;
 }
 
-h1,h2,h3{font-family:"Inter","Helvetica Neue",Arial,sans-serif; line-height:1.15; margin:0; color:var(--foam)}
+h1,h2{font-family:"Inter","Helvetica Neue",Arial,sans-serif; line-height:1.25; margin:0; color:var(--foam)}
+h3{font-family:"Inter","Helvetica Neue",Arial,sans-serif; line-height:1.3; margin:0; color:var(--foam)}
 
 a{color:var(--aqua); text-underline-offset:3px}
 a:hover{color:var(--foam)}
@@ -66,7 +92,7 @@ a:hover{color:var(--foam)}
   background-color:#04082b;
   background-image:url("assets/neonnavy.jpg");
   background-repeat:repeat;
-  border-bottom:3px solid var(--emerald);
+  border-bottom:2px solid var(--gold);
 }
 .site-header .bar{
   display:flex; align-items:center; gap:14px;
@@ -90,7 +116,7 @@ a:hover{color:var(--foam)}
   color:var(--foam); text-decoration:none; border-radius:8px;
 }
 .main-nav a:hover{background:var(--lift); color:var(--aqua)}
-.main-nav a[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--aqua); color:var(--aqua)}
+.main-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold); color:var(--aqua)}
 
 /* ---------- dateline ---------- */
 .dateline{
@@ -160,7 +186,7 @@ section.block{padding:56px 0}
 .desk p{margin:8px 0 0; font-size:.98rem; color:var(--muted)}
 .desk .status{
   display:inline-block; margin-top:12px;
-  font-size:.72rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase;
+  font-size:0.8rem; font-weight:700; letter-spacing:.26em; text-transform:uppercase;
   color:var(--aqua); border:1px solid var(--wave); border-radius:999px; padding:.28rem .7rem;
 }
 
@@ -254,6 +280,7 @@ section.block{padding:56px 0}
   .main-nav ul{justify-content:flex-start}
   .site-footer nav{margin-left:0}
   section.block{padding:44px 0}
+  .wire-when{min-width:100px}
 }
 @media (max-width: 480px){
   .desks{grid-template-columns:1fr}
@@ -262,7 +289,7 @@ section.block{padding:56px 0}
 
 /* ===== Florida Wire (snapshot list) ===== */
 .wire-note{color:var(--muted); max-width:70ch; margin:0 0 6px}
-.wire-group{margin:28px 0 2px; font-size:.85rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--aqua)}
+.wire-group{margin:28px 0 2px; font-size:.85rem; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--aqua); scroll-margin-top:96px; border-left:4px solid var(--aqua); padding-left:10px}
 .wire-count{text-transform:none; letter-spacing:0; color:var(--muted); font-weight:400}
 .wire-list{list-style:none; margin:0; padding:0}
 .wire-item{display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--line)}
@@ -270,7 +297,7 @@ section.block{padding:56px 0}
 .wire-title{font-weight:600; color:var(--foam); text-decoration:none; flex:1 1 340px}
 .wire-title:hover{text-decoration:underline; color:var(--aqua)}
 .wire-src{font-size:.85rem; font-weight:500; color:var(--muted); flex-basis:100%}
-.chip{display:inline-block; border-radius:999px; padding:1px 9px; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; margin-left:6px; vertical-align:1px}
+.chip{display:inline-block; border-radius:999px; padding:1px 9px; font-size:0.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#fff; margin-left:6px; vertical-align:1px}
 .chip-confirmed{background:var(--confirmed)}
 .chip-developing{background:var(--developing); color:var(--gulf)}
 .chip-unverified{background:var(--unverified)}
@@ -280,33 +307,11 @@ section.block{padding:56px 0}
 .st-fl{background:var(--wave)}
 .st-ga{background:var(--emerald)}
 .st-al{background:var(--aqua); color:var(--gulf)}
-.wire-group{scroll-margin-top:96px}
 
 /* ===== Per-desk & per-section shades — blue-green family (Jeff's order, 2026-11-10) =====
    Weather runs blue, government runs true teal, home ground is the lagoon brand tint,
    radio is the quiet grey-teal, and The Unknown takes the darkest water. */
-:root{
-  --sh-wx-fl:#2e6bff;
-  --sh-wx-gaal:#5e8bff;
-  --sh-hurricane:#1b4fd8;
-  --sh-home:#00c98a;
-  --sh-gov-fl:#00d977;
-  --sh-gov-ga:#2fea6b;
-  --sh-gov-al:#57e88f;
-  --sh-radio:#7fe8b0;
-  --sh-desk-statehouse:#00c96b;
-  --sh-desk-emerald:#0fe07a;
-  --sh-desk-space:#2e7bff;
-  --sh-desk-georgia:#00bfa0;
-  --sh-desk-alabama:#3fe0c0;
-  --sh-desk-unknown:#0b3d91;
-  --sh-desk-grand:#1493d8;
-  --sh-wire:#1fa8ff;
-  --sh-desks:#2470e0;
-  --sh-files:#4fe3a5;
-}
 /* wire groups: heading + left rule in the group's own shade */
-.wire-group{border-left:4px solid var(--aqua); padding-left:10px}
 .wg-wx-fl{color:var(--sh-wx-fl); border-left-color:var(--sh-wx-fl)}
 .wg-wx-gaal{color:var(--sh-wx-gaal); border-left-color:var(--sh-wx-gaal)}
 .wg-hurricane{color:var(--sh-hurricane); border-left-color:var(--sh-hurricane)}
@@ -361,23 +366,18 @@ a.desk:hover{background:var(--lift-2)}
 .dp-grand .dossier-hero .file-no{color:var(--sh-desk-grand)}
 
 /* ===== Yellow neon accents (site-wide; were gold until the 2026-11-25 recolor) ===== */
-:root{--gold:#f7e600; --gold-2:#fff94d}
 ::selection{background:var(--gold); color:#0a1466}
-.site-header{border-bottom:2px solid var(--gold)}
 .wordmark small{color:var(--gold-2)}
 .main-nav a:hover{color:var(--gold-2)}
-.main-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--gold)}
-.hero .eyebrow{color:var(--gold-2)}
-.story h3 a:hover, .file h3 a:hover{text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px}
+.file h3 a:hover{text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px}
 .file .file-no, .dossier-hero .file-no{color:var(--gold-2)}
 .dp-florida .dossier-hero .file-no, .dp-emerald .dossier-hero .file-no, .dp-space .dossier-hero .file-no, .dp-georgia .dossier-hero .file-no, .dp-alabama .dossier-hero .file-no, .dp-unknown .dossier-hero .file-no, .dp-grand .dossier-hero .file-no{color:var(--gold-2)}
 .site-footer{border-top:2px solid var(--gold)}
 .site-footer .agape{color:var(--gold-2)}
 .backlink:hover{color:var(--gold-2)}
 .dossier-body a:hover, .about-body a:hover{color:var(--gold-2)}
-.tool button:hover{border-color:var(--gold); color:var(--gold-2)}
-.tool input:focus{outline:2px solid var(--gold); outline-offset:1px}
-.correction .when{color:var(--gold-2)}
+/* Halation ease (KILN audit, 2026-12-19): soft navy shadow behind neon-green text */
+a, .wordmark small, .hero .kicker, .hero h1 .thin, .card .file-no, .desk .status, .dossier-hero .file-no, .dossier-hero .sub, .facts strong, .wire-group, .site-footer .fine{text-shadow:0 0 2px rgba(4,8,43,0.8)}
 
 /* ===== Most Wanted sub-desk ===== */
 .file img.mw-poster{height:330px;object-fit:contain;background:#060d33;padding:8px}
@@ -385,16 +385,9 @@ a.desk:hover{background:var(--lift-2)}
 .mw-status{font-weight:700;color:var(--gold-2)}
 
 /* Tagline under the wordmark (Jeff, 2026-11-12) */
-.wordmark small.tagline{color:var(--aqua); letter-spacing:.24em; font-size:.58rem; margin-top:2px}
+.wordmark small.tagline{color:var(--aqua); letter-spacing:.24em; font-size:0.75rem; line-height:1.2; margin-top:2px}
 
 /* World News desks (fork, 2026-11-23) */
-:root{
-  --sh-desk-americas:#00c96b;
-  --sh-desk-europe:#00bfa0;
-  --sh-desk-asiapacific:#3fe0c0;
-  --sh-desk-middleeast:#0e5ac9;
-  --sh-desk-africa:#0fe07a;
-}
 .desk-americas{border-top-color:var(--sh-desk-americas)}
 .desk-americas .status{color:var(--sh-desk-americas); border-color:var(--sh-desk-americas)}
 .desk-europe{border-top-color:var(--sh-desk-europe)}
@@ -415,5 +408,3 @@ a.desk:hover{background:var(--lift-2)}
 .dp-middleeast .dossier-hero .file-no{color:var(--sh-desk-middleeast)}
 .dp-africa .dossier-hero{border-bottom:3px solid var(--sh-desk-africa)}
 .dp-africa .dossier-hero .file-no{color:var(--sh-desk-africa)}
-.dp-space .dossier-hero{border-bottom:3px solid var(--sh-desk-space)}
-.dp-space .dossier-hero .file-no{color:var(--sh-desk-space)}
