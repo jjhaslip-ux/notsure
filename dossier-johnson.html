@@ -199,9 +199,30 @@
         .verdict-box { padding: 20px; }
         section { padding-top: 34px; }
       }
+    
+      .sitenav { border-bottom: 1px solid var(--line); background: var(--surface); }
+      .sitenav .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+      .sitenav-brand { font-family: "Public Sans", sans-serif; font-weight: 700; letter-spacing: .18em; color: var(--navy); text-decoration: none; font-size: .8rem; }
+      .sitenav-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+      .sitenav-links a { font-family: "Public Sans", sans-serif; font-weight: 600; font-size: .8rem; letter-spacing: .06em; color: var(--ink-2); text-decoration: none; }
+      .sitenav-links a:hover { color: var(--navy); }
     </style>
   </head>
   <body>
+    <nav class="sitenav" aria-label="Main navigation">
+      <div class="wrap">
+        <a class="sitenav-brand" href="index.html">NS-FLUID</a>
+        <div class="sitenav-links">
+        <a href="index.html">Today</a>
+        <a href="index.html#desks">World</a>
+        <a href="index.html#weather">Weather</a>
+        <a href="index.html#government">Government</a>
+        <a href="desk-grand-rounds.html">Grand Rounds</a>
+        <a href="dossiers.html">Dossiers</a>
+        <a href="corrections.html">Corrections</a>
+        </div>
+      </div>
+    </nav>
     <header class="masthead">
       <div class="wrap">
         <div class="file-line">
