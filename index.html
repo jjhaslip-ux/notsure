@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NS-Fluid — Reporting in Progress</title>
+<link rel="icon" type="image/png" href="assets/logo-ns-fluid-192.png">
+<link rel="apple-touch-icon" href="assets/logo-ns-fluid.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -47,6 +49,7 @@
   .btn-signin:hover { border-color:var(--gold); color:var(--gold-light); }
   .logo-area { padding:4px 0 20px; }
   .logo-lockup { display:flex; align-items:center; gap:20px; }
+  .logo-img { width:80px; height:80px; border-radius:50%; object-fit:cover; flex-shrink:0; }
   .logo-circle { width:80px; height:80px; background:var(--navy-mid); border-radius:50%; border:3px solid rgba(201,168,76,.5); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; flex-shrink:0; }
   .logo-circle::before { content:''; position:absolute; bottom:0; left:0; right:0; height:35%; background:repeating-linear-gradient(180deg,var(--crimson) 0,var(--crimson) 5px,white 5px,white 8px,var(--crimson) 8px,var(--crimson) 13px); }
   .logo-circle-stars { position:absolute; top:8px; left:50%; transform:translateX(-50%); display:flex; gap:3px; }
@@ -305,10 +308,7 @@
     </div>
     <div class="logo-area">
       <div class="logo-lockup">
-        <div class="logo-circle">
-          <div class="logo-circle-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-          <div class="logo-circle-text"><span class="not">NS</span><span class="sure">FLUID</span></div>
-        </div>
+        <img class="logo-img" src="assets/logo-ns-fluid.png" alt="NS-Fluid logo">
         <div class="logo-wordmark">
           <div class="logo-name">NS-<em>FLUID</em></div>
           <div class="logo-tagline">Reporting in Progress</div>
