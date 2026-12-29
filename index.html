@@ -200,6 +200,7 @@
   .live-embed { width:100%; height:100%; border:0; display:block; }
   .live-caption { display:flex; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
   .live-caption .live-bar-title { color:var(--text-dark); }
+  .live-caption .live-time { color:var(--text-light); margin-left:auto; }
   .live-badge { display:flex; align-items:center; gap:6px; font-family:'Oswald',sans-serif; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:white; }
   .live-corner { position:absolute; top:14px; left:14px; display:flex; align-items:center; gap:6px; background:var(--crimson); font-family:'Oswald',sans-serif; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:white; padding:4px 10px; }
   .live-bar-bottom { position:absolute; bottom:0; left:0; right:0; background:rgba(13,27,62,.9); padding:10px 16px; display:flex; align-items:center; gap:12px; border-top:2px solid var(--gold); }
@@ -421,6 +422,7 @@
           <div class="live-bar-title">NS-Fluid TV — Live 24/7 on YouTube</div>
           <a class="yt-btn yt-btn-watch" href="https://www.youtube.com/@NSFluid/live" target="_blank" rel="noopener">Open on YouTube</a>
           <a class="yt-btn yt-btn-sub" href="https://www.youtube.com/@NSFluid?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+          <div class="live-time" id="liveTime"></div>
         </div>
       </div>
       <div>
@@ -555,7 +557,7 @@ function setDateTime() {
   const dateOpts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
   document.getElementById('liveDate').textContent = now.toLocaleDateString('en-US', dateOpts);
   const timeOpts = { hour:'numeric', minute:'2-digit', timeZoneName:'short' };
-  document.getElementById('liveTime').textContent = now.toLocaleTimeString('en-US', timeOpts);
+  const lt = document.getElementById('liveTime'); if (lt) lt.textContent = now.toLocaleTimeString('en-US', timeOpts);
   document.getElementById('footerYear').textContent = now.getFullYear();
 }
 
