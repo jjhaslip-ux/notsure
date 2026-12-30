@@ -299,14 +299,14 @@
 <div class="utility-bar">
   <div class="utility-left">
     <span><span class="live-dot"></span>LIVE COVERAGE</span>
-    <a href="#">U.S. Edition</a>
-    <a href="#">International</a>
-    <a href="#">Markets</a>
+    <a onclick="filterSection('us-news')">U.S. Edition</a>
+    <a onclick="filterSection('world')">International</a>
+    <a onclick="filterSection('economy')">Markets</a>
   </div>
   <div class="utility-right">
-    <a href="#">Newsletter</a>
+    <a href="#newsletter">Newsletter</a>
     <a href="https://www.youtube.com/@NSFluid/live" target="_blank" rel="noopener">Watch Live</a>
-    <a href="#">NS App</a>
+    <a href="app.html">NS App</a>
   </div>
 </div>
 
@@ -317,8 +317,8 @@
       <div class="masthead-date" id="liveDate"></div>
       <div class="masthead-actions">
         <a class="btn-support" href="https://buy.stripe.com/5kQ7sN1NI7DU1WH8o4d3i00" target="_blank" rel="noopener">Support Us</a>
-        <button class="btn-signin">Sign In</button>
-        <button class="btn-subscribe">Subscribe</button>
+        <a class="btn-signin" href="https://www.youtube.com/@NSFluid" target="_blank" rel="noopener">Sign In</a>
+        <a class="btn-subscribe" href="https://www.youtube.com/@NSFluid?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
       </div>
     </div>
     <div class="logo-area">
@@ -454,7 +454,7 @@
         </div>
         <!-- NEWSLETTER -->
         <div class="sidebar-widget">
-          <div class="newsletter-widget">
+          <div class="newsletter-widget" id="newsletter">
             <div class="newsletter-title">The NS Daily</div>
             <div class="newsletter-sub">Morning Briefing Newsletter</div>
             <div class="newsletter-desc">The day's most important stories, delivered to your inbox before 7 AM.</div>
@@ -505,20 +505,20 @@
         <ul class="footer-links">
           <li><a onclick="filterSection('watch')">Watch Live</a></li>
           <li><a href="https://www.youtube.com/@NSFluid" target="_blank" rel="noopener">YouTube — @NSFluid</a></li>
-          <li><a href="#">Our Anchors</a></li>
-          <li><a href="#">NS Studio</a></li>
-          <li><a href="#">NS App</a></li>
-          <li><a href="#">Newsletter</a></li>
+          <li><a href="anchors.html">Our Anchors</a></li>
+          <li><a href="https://www.youtube.com/@NSFluid" target="_blank" rel="noopener">NS Studio</a></li>
+          <li><a href="app.html">NS App</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
         </ul>
       </div>
       <div>
         <div class="footer-col-title">Company</div>
         <ul class="footer-links">
-          <li><a href="#">About NS</a></li>
-          <li><a href="#">Editorial Standards</a></li>
-          <li><a href="#">Tip Line</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Store</a></li>
+          <li><a href="about.html">About NS</a></li>
+          <li><a href="corrections.html">Editorial Standards</a></li>
+          <li><a href="mailto:j.j.haslip@gmail.com?subject=News%20Tip">Tip Line</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="store.html">Store</a></li>
         </ul>
       </div>
     </div>
@@ -527,7 +527,7 @@
     <div class="footer-bottom-inner">
       <div class="footer-copy">© <span id="footerYear"></span> <strong>NS-Fluid News Network</strong>. All rights reserved.</div>
       <div class="footer-policy">
-        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a>
+        <a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a><a href="policies.html#accessibility">Accessibility</a>
       </div>
     </div>
   </div>
@@ -930,16 +930,21 @@ function openStory(id) {
 
 // ─── NEWSLETTER ───────────────────────────────────────────
 function subscribeNewsletter() {
-  const email = document.getElementById('newsletterEmail').value.trim();
+  const input = document.getElementById('newsletterEmail');
+  const email = input.value.trim();
   if (!email || !email.includes('@')) {
-    document.getElementById('newsletterEmail').style.borderColor = 'var(--crimson)';
+    input.style.borderColor = 'var(--crimson)';
     return;
   }
-  // In production: POST to your email provider API here
-  document.getElementById('newsletterEmail').style.display = 'none';
+  // Signup is by email: the visitor's mail app opens addressed to NS-Fluid
+  // with the address to subscribe in the body. Sending it subscribes them.
+  const body = encodeURIComponent('Please subscribe this address to The NS Daily: ' + email);
+  window.location.href = 'mailto:j.j.haslip@gmail.com?subject=' + encodeURIComponent('Subscribe to The NS Daily') + '&body=' + body;
+  input.style.display = 'none';
   document.querySelector('.newsletter-btn').style.display = 'none';
-  document.getElementById('newsletterSuccess').style.display = 'block';
-  console.log('Newsletter signup:', email);
+  const ok = document.getElementById('newsletterSuccess');
+  ok.textContent = 'Your email app is opening \u2014 just press send to finish subscribing.';
+  ok.style.display = 'block';
 }
 
 // ─── HELPERS ──────────────────────────────────────────────
