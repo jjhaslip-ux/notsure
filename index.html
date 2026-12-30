@@ -516,7 +516,7 @@
         <ul class="footer-links">
           <li><a href="about.html">About NS</a></li>
           <li><a href="corrections.html">Editorial Standards</a></li>
-          <li><a href="mailto:j.j.haslip@gmail.com?subject=News%20Tip">Tip Line</a></li>
+          <li><a href="mailto:roland@ns-fluid.com?subject=News%20Tip">Tip Line</a></li>
           <li><a href="careers.html">Careers</a></li>
           <li><a href="store.html">Store</a></li>
         </ul>
@@ -954,7 +954,7 @@ function subscribeNewsletter() {
   // Signup is by email: the visitor's mail app opens addressed to NS-Fluid
   // with the address to subscribe in the body. Sending it subscribes them.
   const body = encodeURIComponent('Please subscribe this address to The NS Daily: ' + email);
-  window.location.href = 'mailto:j.j.haslip@gmail.com?subject=' + encodeURIComponent('Subscribe to The NS Daily') + '&body=' + body;
+  window.location.href = 'mailto:roland@ns-fluid.com?subject=' + encodeURIComponent('Subscribe to The NS Daily') + '&body=' + body;
   input.style.display = 'none';
   document.querySelector('.newsletter-btn').style.display = 'none';
   const ok = document.getElementById('newsletterSuccess');
