@@ -612,6 +612,11 @@ function artStyle(s) {
   return s.image ? `background-image:url('${s.image}');background-size:cover;background-position:center;` : `background:${s.image_color};`;
 }
 
+// ─── STORY ART ────────────────────────────────────────────
+function artStyle(s) {
+  return s.image ? `background-image:url('${s.image}');background-size:cover;background-position:center;` : `background:${s.image_color};`;
+}
+
 // ─── RENDER HOME ─────────────────────────────────────────
 function renderHome() {
   renderHero();
@@ -643,7 +648,7 @@ function renderHero() {
     <div class="hero-lead fade-in" onclick="openStory('${hero.id}')">
       <div class="hero-lead-art">
         <div class="hero-lead-art-bg" style="${artStyle(hero)}">
-          ${hero.image ? '' : `${hero.image ? '' : `${hero.image ? '' : `${hero.image ? '' : `<svg style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:.1;width:70%;height:55%;" viewBox="0 0 800 400"><rect x="340" y="100" width="120" height="300" fill="white"/><polygon points="400,40 340,100 460,100" fill="white"/><rect x="350" y="60" width="100" height="50" fill="white"/><circle cx="400" cy="50" r="15" fill="white"/><rect x="200" y="200" width="180" height="200" fill="white"/><rect x="420" y="200" width="180" height="200" fill="white"/><rect x="100" y="280" width="600" height="120" fill="white"/></svg>`}`}`}`}
+          ${hero.image ? '' : `${hero.image ? '' : `${hero.image ? '' : `${hero.image ? '' : `${hero.image ? '' : `<svg style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:.1;width:70%;height:55%;" viewBox="0 0 800 400"><rect x="340" y="100" width="120" height="300" fill="white"/><polygon points="400,40 340,100 460,100" fill="white"/><rect x="350" y="60" width="100" height="50" fill="white"/><circle cx="400" cy="50" r="15" fill="white"/><rect x="200" y="200" width="180" height="200" fill="white"/><rect x="420" y="200" width="180" height="200" fill="white"/><rect x="100" y="280" width="600" height="120" fill="white"/></svg>`}`}`}`}`}
         </div>
       </div>
       <div class="hero-lead-overlay">

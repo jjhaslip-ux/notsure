@@ -19,10 +19,17 @@
   .brand span { color:var(--gold); }
   .back { margin-left:auto; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); text-decoration:none; }
   .back:hover { color:#fff; }
-  .navbar { background:var(--navy-mid); border-bottom:2px solid var(--gold); }
-  .navbar-in { max-width:860px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:wrap; }
-  .navbar a { font-family:'Oswald',sans-serif; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-decoration:none; padding:11px 14px 11px 0; margin-right:6px; }
-  .navbar a:hover { color:var(--gold-light); }
+  nav { background:var(--navy-mid); border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:100; box-shadow:0 2px 20px rgba(0,0,0,.4); }
+  .nav-inner { max-width:1400px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { font-family:'Oswald',sans-serif; font-weight:700; font-size:22px; color:white; padding:12px 20px 12px 0; border-right:1px solid rgba(201,168,76,.3); margin-right:4px; letter-spacing:.05em; }
+  .nav-logo span { color:var(--gold); }
+  .nav-links { display:flex; list-style:none; }
+  .nav-links li a { display:block; font-family:'Oswald',sans-serif; font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.75); text-decoration:none; padding:16px 14px; transition:color .2s; position:relative; cursor:pointer; }
+  .nav-links li a::after { content:''; position:absolute; bottom:0; left:14px; right:14px; height:2px; background:var(--gold); transform:scaleX(0); transition:transform .2s; }
+  .nav-links li a:hover { color:white; }
+  .nav-links li a:hover::after { transform:scaleX(1); }
+  .nav-links li.active a { color:var(--gold-light); }
+  .nav-links li.active a::after { transform:scaleX(1); }
   main { max-width:860px; margin:0 auto; padding:36px 20px 20px; }
   .tagrow { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
   .tag { font-family:'Oswald',sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--crimson); }
@@ -54,19 +61,26 @@
 <header class="topbar"><div class="topbar-in">
   <img src="../assets/logo-ns-fluid.png" alt="NS-Fluid logo">
   <div class="brand">NS<span>-</span>Fluid</div>
-  <a class="back" href="../index.html">&larr; Front Page</a>
+  <a class="back" href="../index.html">&larr; Home Page</a>
 </div></header>
-<nav class="navbar"><div class="navbar-in">
-  <a href="../index.html">Front Page</a>
-  <a href="../index.html#us-news">U.S. News</a>
-  <a href="../index.html#world">World</a>
-  <a href="../index.html#politics">Politics</a>
-  <a href="../index.html#economy">Economy</a>
-  <a href="../index.html#science">Science</a>
-  <a href="../index.html#technology">Technology</a>
-  <a href="../index.html#opinion">Opinion</a>
-  <a href="../index.html#watch">Watch</a>
-</div></nav>
+<nav>
+  <div class="nav-inner">
+    <div style="display:flex;align-items:center;">
+      <div class="nav-logo">NS<span>.</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li class="active" data-section="all"><a href="../index.html">Home</a></li>
+        <li data-section="us-news"><a href="../index.html#us-news">U.S. News</a></li>
+        <li data-section="world"><a href="../index.html#world">World</a></li>
+        <li data-section="politics"><a href="../index.html#politics">Politics</a></li>
+        <li data-section="economy"><a href="../index.html#economy">Economy</a></li>
+        <li data-section="science"><a href="../index.html#science">Science</a></li>
+        <li data-section="technology"><a href="../index.html#technology">Technology</a></li>
+        <li data-section="opinion"><a href="../index.html#opinion">Opinion</a></li>
+        <li data-section="watch"><a href="../index.html#watch">Watch</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
 <main>
   <div class="tagrow"><span class="tag">Politics</span><span class="status">rising</span></div>
   <h1>AI to Become &#x27;Increasingly Embedded&#x27; in Hiring</h1>
