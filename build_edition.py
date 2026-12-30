@@ -251,6 +251,14 @@ PAGE = """<!DOCTYPE html>
   footer a {{ color:var(--navy); text-decoration:none; }}
   @media (max-width:640px) {{ h1 {{ font-size:31px; }} .deck {{ font-size:17px; }} }}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6YXHNK9RK1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-6YXHNK9RK1');
+</script>
 </head>
 <body>
 <header class="topbar"><div class="topbar-in">
