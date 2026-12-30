@@ -196,13 +196,6 @@ def esc(t): return html.escape(t, quote=True)
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MXBMF6VG"></script>
-<script>
- window.dataLayer = window.dataLayer || [];
- function gtag(){{dataLayer.push(arguments);}}
- gtag('js', new Date());
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{headline} — NS-Fluid</title>
