@@ -19,6 +19,10 @@
   .brand span { color:var(--gold); }
   .back { margin-left:auto; font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); text-decoration:none; }
   .back:hover { color:#fff; }
+  .navbar { background:var(--navy-mid); border-bottom:2px solid var(--gold); }
+  .navbar-in { max-width:860px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:wrap; }
+  .navbar a { font-family:'Oswald',sans-serif; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#fff; text-decoration:none; padding:11px 14px 11px 0; margin-right:6px; }
+  .navbar a:hover { color:var(--gold-light); }
   main { max-width:860px; margin:0 auto; padding:36px 20px 20px; }
   .tagrow { display:flex; gap:10px; align-items:center; margin-bottom:14px; }
   .tag { font-family:'Oswald',sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--crimson); }
@@ -52,6 +56,17 @@
   <div class="brand">NS<span>-</span>Fluid</div>
   <a class="back" href="../index.html">&larr; Front Page</a>
 </div></header>
+<nav class="navbar"><div class="navbar-in">
+  <a href="../index.html">Front Page</a>
+  <a href="../index.html#us-news">U.S. News</a>
+  <a href="../index.html#world">World</a>
+  <a href="../index.html#politics">Politics</a>
+  <a href="../index.html#economy">Economy</a>
+  <a href="../index.html#science">Science</a>
+  <a href="../index.html#technology">Technology</a>
+  <a href="../index.html#opinion">Opinion</a>
+  <a href="../index.html#watch">Watch</a>
+</div></nav>
 <main>
   <div class="tagrow"><span class="tag">Health</span><span class="status">settled</span></div>
   <h1>Medicare Will Now Pay for Pharmacist-Provided Care</h1>
