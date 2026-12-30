@@ -176,6 +176,21 @@ TICKER = [
  "Economists: no housing crash in 2027 — a slow, flat market instead",
 ]
 
+# B1 guard (audit 2026-12-30): the live channel's text filter dies on a raw
+# "%", so no text this generator emits may contain one — spell it out in the
+# ticker, headlines, decks, and body text at the source.
+def _no_pct(obj):
+    if isinstance(obj, str):
+        return obj.replace("%", " percent")
+    if isinstance(obj, list):
+        return [_no_pct(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _no_pct(v) for k, v in obj.items()}
+    return obj
+
+TICKER = _no_pct(TICKER)
+STORIES = _no_pct(STORIES)
+
 def esc(t): return html.escape(t, quote=True)
 
 PAGE = """<!DOCTYPE html>
@@ -326,8 +341,10 @@ print("openStory rewired")
 
 # fallback data -> mirror the new edition
 fb_stories = json.dumps(public, ensure_ascii=False)
-src = re.sub(r'const FALLBACK_TICKER = \[.*?\];', 'const FALLBACK_TICKER = ' + json.dumps(TICKER, ensure_ascii=False) + ';', src, count=1, flags=re.S)
-src = re.sub(r'const FALLBACK_STORIES = \[.*?\n\];', 'const FALLBACK_STORIES = ' + fb_stories + ';', src, count=1, flags=re.S)
+src, n_t = re.subn(r'const FALLBACK_TICKER = \[.*?\];', 'const FALLBACK_TICKER = ' + json.dumps(TICKER, ensure_ascii=False) + ';', src, count=1, flags=re.S)
+assert n_t == 1, "FALLBACK_TICKER pattern did not match — fallback NOT refreshed"
+src, n_s = re.subn(r'const FALLBACK_STORIES = \[.*?\];', 'const FALLBACK_STORIES = ' + fb_stories + ';', src, count=1, flags=re.S)
+assert n_s == 1, "FALLBACK_STORIES pattern did not match — fallback NOT refreshed"
 print("fallback data refreshed")
 open(idx_path, "w").write(src)
 

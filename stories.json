@@ -3,7 +3,7 @@
     "Trump hosts Latin leaders in Florida a day after Cuba strike",
     "Medicare to cover pharmacist-provided care under new law",
     "Medicaid work rules could leave 5 million uninsured by 2034, CBO says",
-    "Social Security's 3.6% raise hits January payments",
+    "Social Security's 3.6 percent raise hits January payments",
     "Korea's AI Basic Act grants a 'right to human' from Jan 22",
     "Economists: no housing crash in 2027 — a slow, flat market instead"
   ],
@@ -11,7 +11,7 @@
     {
       "id": "cuba-summit-florida",
       "headline": "Trump Hosts Latin Leaders in Florida a Day After Cuba Strike",
-      "deck": "A day after the strike on Cuba, Trump gathered Latin leaders at Mar-a-Lago to launch a 'Shield of the Americas' — with Havana offered a deal under a 20% oil tariff.",
+      "deck": "A day after the strike on Cuba, Trump gathered Latin leaders at Mar-a-Lago to launch a 'Shield of the Americas' — with Havana offered a deal under a 20 percent oil tariff.",
       "category": "World",
       "section": "world",
       "author": "New York Times",
@@ -79,8 +79,8 @@
     },
     {
       "id": "social-security-cola-january",
-      "headline": "Social Security's 3.6% Raise Hits January Payments",
-      "deck": "The 3.6% cost-of-living raise lifts the average benefit about $75 a month — and rising prices and premiums are waiting to take most of it back.",
+      "headline": "Social Security's 3.6 percent Raise Hits January Payments",
+      "deck": "The 3.6 percent cost-of-living raise lifts the average benefit about $75 a month — and rising prices and premiums are waiting to take most of it back.",
       "category": "Economy",
       "section": "economy",
       "author": "FinanceBuzz via AOL",
@@ -126,7 +126,7 @@
     {
       "id": "ai-embedded-hiring",
       "headline": "AI to Become 'Increasingly Embedded' in Hiring",
-      "deck": "IrishJobs says 78% of recruiters are already using AI tools — and the technology is set to sink deeper into every stage of hiring.",
+      "deck": "IrishJobs says 78 percent of recruiters are already using AI tools — and the technology is set to sink deeper into every stage of hiring.",
       "category": "Politics",
       "section": "politics",
       "author": "Independent.ie · IrishJobs",
@@ -195,7 +195,7 @@
     {
       "id": "florida-housing-2027",
       "headline": "Is the Housing Market Headed for a Recession in 2027?",
-      "deck": "Economists expect 1.3% price growth and no 2008-style crash in 2027 — just a slow, flat market that squeezes first-time buyers hardest.",
+      "deck": "Economists expect 1.3 percent price growth and no 2008-style crash in 2027 — just a slow, flat market that squeezes first-time buyers hardest.",
       "category": "Analysis",
       "section": "opinion",
       "author": "South Florida Reporter",
